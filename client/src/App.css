@@ -1,0 +1,262 @@
+/* Animaciones clave */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Estilo general */
+.App {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.top-banner {
+  display: grid;
+  grid-template: "banner" 1fr;
+  overflow: hidden;
+  place-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.top-banner > * {
+  grid-area: banner;
+}
+
+.img-portrait,
+.img-landscape {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  animation: zoomIn 2.5s ease;
+}
+
+/* Ocultar imagen no correspondiente por defecto */
+.img-landscape {
+  display: none;
+}
+
+.top-banner article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-self: start center;
+  margin-top: 5em;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.top-banner h1 {
+  max-width: 250px;
+  color: white;
+  font-family: Caveat;
+  font-weight: 300;
+  font-size: 2rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.cta-button {
+  margin-top: 1.5em;
+  padding: 0.75em 1.75em;
+  background-color: #000;
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 1.2s;
+  opacity: 0;
+}
+
+.cta-button:hover {
+  background-color: #222;
+}
+
+
+.text-portrait {
+  display: block;
+  max-width: 300px;
+  margin-top: 1em;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  color: rgb(235, 235, 235);
+  font-family: Montserrat;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.8s;
+}
+
+
+.text-portrait {
+  display: block;
+  max-width: 300px;
+  margin-top: 1em;
+}
+
+.text-landscape {
+  display: none;
+}
+
+/* Responsive - Portrait */
+@media (min-width: 400px) and (orientation: portrait) {
+  .top-banner h1 {
+    max-width: 300px;
+    font-size: 2.5rem;
+  }
+
+  .text-portrait {
+    max-width: 325px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 550px) and (orientation: portrait) {
+  .top-banner article {
+    margin-top: 6em;
+  }
+
+  .top-banner h1 {
+    max-width: 350px;
+    font-size: 3rem;
+  }
+
+  .text-portrait {
+    max-width: 425px;
+    margin-top: 2em;
+    font-size: 1.4rem;
+  }
+}
+
+/* Responsive - Landscape */
+@media (min-width: 630px) and (orientation: landscape) {
+  .img-portrait {
+    display: none;
+  }
+
+  .img-landscape {
+    display: block;
+    margin-top: 4em;
+  }
+
+  .top-banner article {
+    margin-top: 3em;
+    margin-left: 0.5em;
+    place-self: center start;
+  }
+
+  .top-banner h1 {
+    max-width: 225px;
+    font-size: 1.8rem;
+  }
+
+  .text-portrait {
+    display: none;
+  }
+
+  .text-landscape {
+    display: block;
+    max-width: 300px;
+    margin-bottom: 0.75em;
+  }
+}
+
+@media (min-width: 800px) and (orientation: landscape) {
+  .top-banner article {
+    margin-left: 0.75em;
+  }
+
+  .top-banner h1 {
+    max-width: 275px;
+    font-size: 2.25rem;
+  }
+
+  .text-landscape {
+    max-width: 400px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 1000px) and (orientation: landscape) {
+  .top-banner article {
+    margin-left: 1.25em;
+  }
+
+  .top-banner h1 {
+    max-width: 300px;
+    font-size: 2.5rem;
+  }
+
+  .text-landscape {
+    max-width: 500px;
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 1200px) and (orientation: landscape) {
+  .top-banner article {
+    margin-left: 1.5em;
+  }
+
+  .top-banner h1 {
+    max-width: 350px;
+    font-size: 3rem;
+  }
+
+  .text-landscape {
+    max-width: 600px;
+    font-size: 1.6rem;
+  }
+}
+
+@media (min-width: 1500px) and (orientation: landscape) {
+  .top-banner article {
+    margin-left: 1.75em;
+  }
+
+  .top-banner h1 {
+    max-width: 500px;
+    font-size: 3.5rem;
+  }
+
+  .text-landscape {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 1700px) and (orientation: landscape) {
+  .top-banner article {
+    margin-left: 3.5em;
+  }
+
+  .top-banner h1 {
+    font-size: 4rem;
+  }
+
+  .text-landscape {
+    max-width: 650px;
+    font-size: 1.9rem;
+  }
+}

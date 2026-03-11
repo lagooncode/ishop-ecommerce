@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: iShop API
+  version: 1.0.0
+  description: API RESTful iShop
+  contact:
+    name: Abraham
+    email: abrahamntl@hotmail.com
+  license:
+    name: Propietario Privado
+    url: ""
+servers:
+  - url: https://api.ishop.com
+
+paths:
+  /api/v1/products:
+    get:
+      summary: Get All of the Products' Data
+      description: Retrieve all of the products' information from the database.
+      operationId: getProducts
+      responses:
+        "200":
+          description: Successfully Retrieved Products' Data
+          content:
+            application/json:
+              examples:
+                products:
+                  value: |-
+                    [
+                        {
+                            "product_id": "1a2b3c4d",
+                            "name": "iPhone 13 Pro",
+                            "description": "iPhone 13 Pro con pantalla Super Retina XDR de 6.1 pulgadas, chip A15 Bionic y cámara triple de 12 MP.",
+                            "quantity": 20,
+                            "price": "999.00",
+                            "img_urls": [
+                                "https://example.com/iphone13pro-1.jpg",
+                                "https://example.com/iphone13pro-2.jpg"
+                            ],
+                            "specs": {
+                                "camera": [
+                                    {
+                                        "photo": "12MP",
+                                        "video": "4K"
+                                    }
+                                ],
+                                "colors": [
+                                    "Sierra Blue",
+                                    "Silver",
+                                    "Graphite"
+                                ],
+                                "battery": "3095mAh",
+                                "display": [
+                                    {
+                                        "size": "6.1",
+                                        "resolution": "2532 x 1170"
+                                    }
+                                ],
+                                "hardware": [
+                                    {
+                                        "ram": "6GB",
+                                        "chipset": "A15 Bionic"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "product_id": "5e6f7g8h",
+                            "name": "iPhone 14 Pro Max",
+                            "description": "iPhone 14 Pro Max con Dynamic Island, pantalla de 6.7 pulgadas y chip A16 Bionic.",
+                            "quantity": 15,
+                            "price": "1199.00",
+                            "img_urls": [
+                                "https://example.com/iphone14promax-1.jpg",
+                                "https://example.com/iphone14promax-2.jpg"
+                            ],
+                            "specs": {
+                                "camera": [
+                                    {
+                                        "photo": "48MP",
+                                        "video": "4K HDR"
+                                    }
+                                ],
+                                "colors": [
+                                    "Deep Purple",
+                                    "Gold",
+                                    "Space Black"
+                                ],
+                                "battery": "4323mAh",
+                                "display": [
+                                    {
+                                        "size": "6.7",
+                                        "resolution": "2796 x 1290"
+                                    }
+                                ],
+                                "hardware": [
+                                    {
+                                        "ram": "6GB",
+                                        "chipset": "A16 Bionic"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+        "500":
+          description: Internal Server Error
+      tags:
+        - Products
